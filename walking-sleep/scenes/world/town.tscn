@@ -1,0 +1,230 @@
+[gd_scene load_steps=17 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/town.gd" id="0_town"]
+[ext_resource type="PackedScene" path="res://scenes/characters/pet.tscn" id="1_pet"]
+[ext_resource type="PackedScene" path="res://scenes/characters/npc_resident.tscn" id="2_npc"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="3_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="4_pause"]
+[ext_resource type="Script" path="res://scripts/systems/night_manager.gd" id="5_night"]
+[ext_resource type="Script" path="res://scripts/systems/panic_meter.gd" id="6_panic"]
+[ext_resource type="Script" path="res://scripts/systems/hazard_spawner.gd" id="7_hazard"]
+[ext_resource type="Script" path="res://scripts/systems/season_event.gd" id="8_season"]
+[ext_resource type="Script" path="res://scripts/systems/ending_manager.gd" id="9_ending"]
+[ext_resource type="Script" path="res://scripts/autoloads/day_night_cycle.gd" id="10_daycycle"]
+[ext_resource type="Script" path="res://scripts/systems/resource_spawner.gd" id="11_resource"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/characters/character3/spritesheet.tres" id="12_char3"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/characters/character4/spritesheet.tres" id="13_char4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
+size = Vector2(2000, 2000)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_path1"]
+size = Vector2(800, 30)
+
+[node name="Town" type="Node2D"]
+script = ExtResource("0_town")
+
+[node name="DayNightCycle" type="CanvasModulate" parent="."]
+script = ExtResource("10_daycycle")
+
+[node name="Ground" type="ColorRect" parent="."]
+offset_left = -1000.0
+offset_top = -1000.0
+offset_right = 1000.0
+offset_bottom = 1000.0
+color = Color(0.35, 0.55, 0.3, 1.0)
+
+[node name="Roads" type="Node2D" parent="."]
+
+[node name="MainRoad" type="ColorRect" parent="Roads"]
+offset_left = -400.0
+offset_top = -8.0
+offset_right = 400.0
+offset_bottom = 8.0
+color = Color(0.45, 0.42, 0.38, 1.0)
+
+[node name="VerticalRoad" type="ColorRect" parent="Roads"]
+offset_left = -8.0
+offset_top = -350.0
+offset_right = 8.0
+offset_bottom = 350.0
+color = Color(0.45, 0.42, 0.38, 1.0)
+
+[node name="Buildings" type="Node2D" parent="."]
+
+[node name="House1" type="ColorRect" parent="Buildings"]
+offset_left = -220.0
+offset_top = -310.0
+offset_right = -120.0
+offset_bottom = -240.0
+color = Color(0.6, 0.45, 0.3, 1.0)
+
+[node name="House1Roof" type="ColorRect" parent="Buildings"]
+offset_left = -225.0
+offset_top = -320.0
+offset_right = -115.0
+offset_bottom = -310.0
+color = Color(0.5, 0.25, 0.15, 1.0)
+
+[node name="House1Label" type="Label" parent="Buildings"]
+offset_left = -195.0
+offset_top = -298.0
+offset_right = -145.0
+offset_bottom = -278.0
+text = "Alice"
+horizontal_alignment = 1
+
+[node name="House2" type="ColorRect" parent="Buildings"]
+offset_left = 100.0
+offset_top = -220.0
+offset_right = 200.0
+offset_bottom = -150.0
+color = Color(0.55, 0.4, 0.35, 1.0)
+
+[node name="House2Roof" type="ColorRect" parent="Buildings"]
+offset_left = 95.0
+offset_top = -230.0
+offset_right = 205.0
+offset_bottom = -220.0
+color = Color(0.45, 0.2, 0.2, 1.0)
+
+[node name="House2Label" type="Label" parent="Buildings"]
+offset_left = 125.0
+offset_top = -208.0
+offset_right = 175.0
+offset_bottom = -188.0
+text = "Bob"
+horizontal_alignment = 1
+
+[node name="House3" type="ColorRect" parent="Buildings"]
+offset_left = -120.0
+offset_top = 200.0
+offset_right = -20.0
+offset_bottom = 270.0
+color = Color(0.5, 0.5, 0.4, 1.0)
+
+[node name="House3Roof" type="ColorRect" parent="Buildings"]
+offset_left = -125.0
+offset_top = 190.0
+offset_right = -15.0
+offset_bottom = 200.0
+color = Color(0.4, 0.35, 0.25, 1.0)
+
+[node name="House3Label" type="Label" parent="Buildings"]
+offset_left = -95.0
+offset_top = 215.0
+offset_right = -45.0
+offset_bottom = 235.0
+text = "Carol"
+horizontal_alignment = 1
+
+[node name="Shop" type="ColorRect" parent="Buildings"]
+offset_left = 200.0
+offset_top = 50.0
+offset_right = 320.0
+offset_bottom = 130.0
+color = Color(0.7, 0.6, 0.4, 1.0)
+
+[node name="ShopSign" type="Label" parent="Buildings"]
+offset_left = 220.0
+offset_top = 72.0
+offset_right = 300.0
+offset_bottom = 92.0
+text = "Shop"
+horizontal_alignment = 1
+
+[node name="TownCenter" type="ColorRect" parent="Buildings"]
+offset_left = -50.0
+offset_top = -50.0
+offset_right = 50.0
+offset_bottom = 50.0
+color = Color(0.6, 0.58, 0.52, 1.0)
+
+[node name="TownCenterLabel" type="Label" parent="Buildings"]
+offset_left = -40.0
+offset_top = -10.0
+offset_right = 40.0
+offset_bottom = 10.0
+text = "Town Center"
+horizontal_alignment = 1
+
+[node name="PetShelter" type="ColorRect" parent="Buildings"]
+offset_left = -320.0
+offset_top = 50.0
+offset_right = -220.0
+offset_bottom = 120.0
+color = Color(0.55, 0.5, 0.35, 1.0)
+
+[node name="PetShelterLabel" type="Label" parent="Buildings"]
+offset_left = -310.0
+offset_top = 72.0
+offset_right = -230.0
+offset_bottom = 92.0
+text = "Pet Shelter"
+horizontal_alignment = 1
+
+[node name="Pet" parent="." instance=ExtResource("1_pet")]
+position = Vector2(0, 100)
+
+[node name="NPC1" parent="." instance=ExtResource("2_npc")]
+position = Vector2(-170, -275)
+npc_name = "Alice"
+npc_id = "npc_alice"
+home_position = Vector2(-170, -275)
+work_position = Vector2(250, 85)
+leisure_position = Vector2(0, 0)
+
+[node name="NPC2" parent="." instance=ExtResource("2_npc")]
+position = Vector2(150, -185)
+npc_name = "Bob"
+npc_id = "npc_bob"
+home_position = Vector2(150, -185)
+work_position = Vector2(-50, 100)
+leisure_position = Vector2(0, 0)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="NPC2"]
+scale = Vector2(0.12, 0.12)
+sprite_frames = ExtResource("12_char3")
+animation = &"default"
+autoplay = "default"
+
+[node name="NPC3" parent="." instance=ExtResource("2_npc")]
+position = Vector2(-70, 235)
+npc_name = "Carol"
+npc_id = "npc_carol"
+home_position = Vector2(-70, 235)
+work_position = Vector2(250, 85)
+leisure_position = Vector2(0, 0)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="NPC3"]
+scale = Vector2(0.12, 0.12)
+sprite_frames = ExtResource("13_char4")
+animation = &"default"
+autoplay = "default"
+
+[node name="Camera2D" type="Camera2D" parent="Pet"]
+zoom = Vector2(2, 2)
+
+[node name="Systems" type="Node" parent="."]
+
+[node name="NightManager" type="Node" parent="Systems"]
+script = ExtResource("5_night")
+
+[node name="PanicMeter" type="Node" parent="Systems"]
+script = ExtResource("6_panic")
+
+[node name="HazardSpawner" type="Node2D" parent="Systems"]
+script = ExtResource("7_hazard")
+
+[node name="SeasonEvent" type="Node" parent="Systems"]
+script = ExtResource("8_season")
+
+[node name="EndingManager" type="Node" parent="Systems"]
+script = ExtResource("9_ending")
+
+[node name="ResourceSpawner" type="Node2D" parent="Systems"]
+script = ExtResource("11_resource")
+
+[node name="HUD" parent="." instance=ExtResource("3_hud")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("4_pause")]
